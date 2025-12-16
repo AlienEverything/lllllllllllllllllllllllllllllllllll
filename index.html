@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورقة عمل - قيمة الوقت</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e5a3e;
+            --secondary: #d4a574;
+            --accent: #8b4513;
+            --bg: #f8f6f1;
+            --paper: #ffffff;
+            --text: #2c3e30;
+            --border: #c5b8a1;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f8f6f1 0%, #e8e3d8 100%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(30, 90, 62, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 165, 116, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #2d7a5a 100%);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 10px 40px rgba(30, 90, 62, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header::after {
+            content: '⏰';
+            position: absolute;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 80px;
+            opacity: 0.15;
+        }
+
+        .school-info {
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .school-name {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        .title-section {
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-title {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .assignment-type {
+            font-size: 20px;
+            opacity: 0.9;
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .paper {
+            background: var(--paper);
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border-radius: 0 0 20px 20px;
+            position: relative;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        .table-container {
+            margin: 40px 0;
+            overflow-x: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            animation: scaleIn 0.6s ease-out 0.6s both;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary) 0%, #2d7a5a 100%);
+            color: white;
+            padding: 20px;
+            text-align: right;
+            font-weight: 700;
+            font-size: 18px;
+            border: 2px solid var(--primary);
+        }
+
+        td {
+            padding: 25px;
+            border: 2px solid var(--border);
+            background: #fafaf8;
+            font-size: 16px;
+            line-height: 1.8;
+            vertical-align: top;
+            transition: all 0.3s ease;
+        }
+
+        td:hover {
+            background: #f0ede6;
+            transform: translateX(-2px);
+        }
+
+        .content-section {
+            margin: 35px 0;
+            padding: 30px;
+            background: linear-gradient(to left, #f9f7f4, #ffffff);
+            border-right: 5px solid var(--secondary);
+            border-radius: 12px;
+            animation: slideRight 0.6s ease-out calc(0.9s + var(--delay)) both;
+        }
+
+        .content-section:nth-child(1) { --delay: 0s; }
+        .content-section:nth-child(2) { --delay: 0.1s; }
+        .content-section:nth-child(3) { --delay: 0.2s; }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '◆';
+            color: var(--secondary);
+            font-size: 20px;
+        }
+
+        .content-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .content-list li {
+            padding: 15px 20px;
+            margin: 12px 0;
+            background: white;
+            border-radius: 8px;
+            border-right: 4px solid var(--accent);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            padding-right: 50px;
+        }
+
+        .content-list li:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            border-right-color: var(--primary);
+        }
+
+        .content-list li::before {
+            content: '★';
+            position: absolute;
+            right: 18px;
+            color: var(--secondary);
+            font-size: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding: 35px;
+            background: linear-gradient(135deg, #f0ede6 0%, #e5e1d8 100%);
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            animation: fadeIn 1s ease-out 1.5s both;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 20px 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--primary);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 20px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 35px 25px;
+            }
+            
+            .school-name {
+                font-size: 24px;
+            }
+            
+            .main-title {
+                font-size: 28px;
+            }
+            
+            .paper {
+                padding: 30px 20px;
+            }
+            
+            th, td {
+                padding: 15px;
+                font-size: 14px;
+            }
+            
+            .section-title {
+                font-size: 20px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .paper {
+                box-shadow: none;
+            }
+            
+            * {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="school-info">
+                <div class="school-name">ثانوية الأمير عبدالمحسن</div>
+                <div class="subtitle">المملكة العربية السعودية - وزارة التعليم</div>
+            </div>
+            <div class="title-section">
+                <div class="main-title">ورقة عمل - الاستماع والمحادثة</div>
+                <div class="assignment-type">حوار إذاعي توعوي</div>
+            </div>
+        </div>
+
+        <div class="paper">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>نوع المسموع</th>
+                            <th>موضوع الحديث</th>
+                            <th>محاوره وأفكاره الرئيسة</th>
+                            <th>خمس فوائد استفدتها من هذا الاستماع</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>حوار إذاعي توعوي</td>
+                            <td>قيمة الوقت وأثره في بناء الإنسان والمجتمع</td>
+                            <td>
+                                <ul class="content-list" style="margin: 0;">
+                                    <li style="margin: 8px 0;">معنى الوقت في حياة الإنسان ولماذا يُعد ثروة لا تُعوَّض</li>
+                                    <li style="margin: 8px 0;">الفرق بين من يستثمر وقته ومن يُهمله</li>
+                                    <li style="margin: 8px 0;">أمثلة واقعية لأشخاص غيّر تنظيم الوقت مسار حياتهم</li>
+                                    <li style="margin: 8px 0;">دور التخطيط وتحديد الأولويات في النجاح</li>
+                                    <li style="margin: 8px 0;">علاقة الوقت بالقيم مثل المسؤولية والانضباط</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul class="content-list" style="margin: 0;">
+                                    <li style="margin: 8px 0;">أدركت أن الوقت مورد ثمين لا يقل أهمية عن المال</li>
+                                    <li style="margin: 8px 0;">تعلمت أهمية وضع أهداف يومية واضحة</li>
+                                    <li style="margin: 8px 0;">عزز لديّ الشعور بالمسؤولية تجاه استغلال يومي</li>
+                                    <li style="margin: 8px 0;">شجّعني على التقليل من الملهيات غير المفيدة</li>
+                                    <li style="margin: 8px 0;">ألهمني للبدء بخطوات صغيرة نحو تنظيم حياتي بشكل أفضل</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="footer">
+                <div class="section-title" style="border: none; margin-bottom: 15px;">
+                    معلومات الواجب
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">اسم الطالب</div>
+                        <div class="info-value">حسن حمزة الشخص</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">اسم المعلم</div>
+                        <div class="info-value">فهد الحربي</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">مدير المدرسة</div>
+                        <div class="info-value">بندر الجابري</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
